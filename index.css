@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07090b;
+  --color-panel: #0e1418;
+  --color-panel-alt: #141e24;
+  --color-line: #263842;
+  --color-ice: #e8f1f3;
+  --color-mist: #92aab3;
+  --color-paper: #ebf2f4;
+  --color-sage: #43b89e;
+  --color-glacier: #4c9ae6;
+  --color-pine: #163b36;
+  --color-fjord: #142c44;
+  --color-danger: #e06b6b;
+  --font-sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --ink: #07090b;
+  --panel: #0e1418;
+  --panel-alt: #141e24;
+  --line: #263842;
+  --ice: #e8f1f3;
+  --mist: #92aab3;
+  --paper: #ebf2f4;
+  --sage: #43b89e;
+  --glacier: #4c9ae6;
+  --pine: #163b36;
+  --fjord: #142c44;
+  --header-h: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  font-size: 16px;
+  background-color: var(--ink);
+  color: var(--ice);
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ink);
+  color: var(--ice);
+  overflow-x: hidden;
+  letter-spacing: 0.005em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Hairline scrollbars tuned for black / cool slate */
+.studio-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: #0b1013;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(67, 184, 158, 0.45);
+}
+
+.studio-scroll-dark::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.studio-scroll-dark::-webkit-scrollbar-track {
+  background: #0a0f12;
+}
+
+.studio-scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(76, 154, 230, 0.45);
+}
+
+/* Mouse-reactive hairline spotlight for cards */
+.card-reactive {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease;
+}
+
+.card-reactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(67, 184, 158, 0.16),
+    rgba(76, 154, 230, 0.08) 45%,
+    transparent 75%
+  );
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-reactive:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+  .card-reactive:hover::after {
+    opacity: 1;
+  }
+}
+
